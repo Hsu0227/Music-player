@@ -7,99 +7,78 @@ const songs = [
     id: 1,
     title: "スキップ _ Skip",
     artist: "White Girl",
-    url: "/Songs/スキップ _ Skip.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/スキップ _ Skip.mp3`,
     duration: "3:22",
   },
   {
     id: 2,
     title: "Ao To Natsu",
     artist: "Mrs. GREEN APPLE",
-    url: "/Songs/Ao To Natsu.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/Ao To Natsu.mp3`,
     duration: "4:30",
   },
   {
     id: 3,
     title: "BACK PACKER",
     artist: "SEOK MATTHEW, PARK GUNWOOK",
-    url: "/Songs/BACK PACKER.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/BACK PACKER.mp3`,
     duration: "2:57",
   },
   {
     id: 4,
-    title: "Bruno Mars - Grenade (Official Music Video) I Throwback Thursday",
-    artist: "Bruno Mars",
-    url: "/Songs/Bruno Mars - Grenade (Official Music Video) I Throwback Thursday.mp3",
-    duration: "3:30",
-  },
-  {
-    id: 5,
-    title: "Bruno Mars - Just The Way You Are (Official Music Video)",
-    artist: "Bruno Mars",
-    url: "/Songs/Bruno Mars - Just The Way You Are (Official Music Video).mp3",
-    duration: "3:56",
-  },
-  {
-    id: 6,
-    title: "Bruno Mars - The Lazy Song (Official Music Video)",
-    artist: "Bruno Mars",
-    url: "/Songs/Bruno Mars - The Lazy Song (Official Music Video).mp3",
-    duration: "3:19",
-  },
-  {
-    id: 7,
     title: "HOMERUN",
     artist: "SEVENTEEN",
-    url: "/Songs/HOMERUN.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/HOMERUN.mp3`,
     duration: "3:04",
   },
   {
-    id: 8,
+    id: 5,
     title: "Mansae만세",
     artist: "SEVENTEEN",
-    url: "/Songs/Mansae만세.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/Mansae만세.mp3`,
     duration: "3:06",
   },
   {
-    id: 9,
+    id: 6,
     title:
       "Mrs. GREEN APPLE - ライラック【LIVE from ゼンジン未到とヴェルトラウム〜銘銘編〜】",
     artist: "Mrs. GREEN APPLE",
-    url: "/Songs/Mrs. GREEN APPLE - ライラック【LIVE from ゼンジン未到とヴェルトラウム〜銘銘編〜】.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/Mrs. GREEN APPLE - ライラック【LIVE from ゼンジン未到とヴェルトラウム〜銘銘編〜】.mp3`,
     duration: "5:08",
   },
   {
-    id: 10,
+    id: 7,
     title: "Rock with you",
     artist: "SEVENTEEN",
-    url: "/Songs/Rock with you.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/Rock with you.mp3`,
     duration: "3:00",
   },
   {
-    id: 11,
+    id: 8,
     title: "《那一年我們一起聽的陶喆》飛機場的10_30",
     artist: "David Tao",
-    url: "/Songs/《那一年我們一起聽的陶喆》飛機場的10_30.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/《那一年我們一起聽的陶喆》飛機場的10_30.mp3`,
     duration: "5:27",
   },
   {
-    id: 12,
+    id: 9,
     title: "【4K修復】 陶喆 《二十二》 華語R&B神級現場(Soul Power)",
     artist: "David Tao",
-    url: "/Songs/【4K修復】 陶喆 《二十二》 華語R&B神級現場(Soul Power).mp3",
+    url: `${import.meta.env.BASE_URL}Songs/【4K修復】 陶喆 《二十二》 華語R&B神級現場(Soul Power).mp3`,
     duration: "3:59",
   },
   {
-    id: 13,
+    id: 10,
     title: "找自己",
     artist: "David Tao",
-    url: "/Songs/找自己.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/找自己.mp3`,
     duration: "5:04",
   },
   {
-    id: 14,
+    id: 11,
     title: "点描の唄  Tenbyouno Uta feat Sonoko Inoue",
     artist: "Mrs. GREEN APPLE, Sonoko Inoue",
-    url: "/Songs/点描の唄  Tenbyouno Uta feat Sonoko Inoue.mp3",
+    url: `${import.meta.env.BASE_URL}Songs/点描の唄  Tenbyouno Uta feat Sonoko Inoue.mp3`,
     duration: "5:07",
   },
 ];
@@ -119,8 +98,20 @@ export const MusicProvider = ({ children }) => {
   useEffect(() => {
     const savedList = localStorage.getItem("musicPlaylists");
     if (savedList) {
-      const playlists = JSON.parse(savedList);
-      setPlaylists(playlists);
+      const savedPlaylists = JSON.parse(savedList);
+      const songsByName = new Map(
+        songs.map((song) => [`${song.title}::${song.artist}`, song]),
+      );
+      setPlaylists(
+        savedPlaylists.map((playlist) => ({
+          ...playlist,
+          songs: playlist.songs
+            .map((savedSong) =>
+              songsByName.get(`${savedSong.title}::${savedSong.artist}`),
+            )
+            .filter(Boolean),
+        })),
+      );
     }
   }, []);
 
