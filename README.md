@@ -2,6 +2,8 @@
 
 一个使用 React 和 Vite 制作的网页音乐播放器。可以浏览并播放本地歌曲、创建播放列表，并在当前播放列表中切换歌曲。
 
+**[🎵 Live Demo](https://hsu0227.github.io/Music-player/)**
+
 ## 功能
 
 - 浏览全部歌曲并播放
